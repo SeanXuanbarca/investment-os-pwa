@@ -1,95 +1,102 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Investment OS V2.0</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon.svg">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0b1220">
+<title>Investment OS V3.0</title><link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC",sans-serif;background:#0b1220;color:#e6edf7}
-header{padding:20px 16px 8px}h1{font-size:22px;margin:0}.sub{color:#8fa3bf;font-size:13px;margin-top:4px}
-main{padding:12px 16px 90px;display:grid;gap:12px;max-width:760px;margin:auto}
-.card{background:#121c2e;border:1px solid #1e2c45;border-radius:16px;padding:16px}
-.card h2{font-size:15px;margin:0 0 10px;color:#2dd4bf}
-.row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px solid #1a2740}
-.row:last-child{border:0}.muted{color:#8fa3bf}.up{color:#34d399}.down{color:#f87171}
-.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#12312b;color:#2dd4bf;font-size:12px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0e1728;border-top:1px solid #1e2c45;display:flex}
-nav button{flex:1;background:none;border:0;color:#8fa3bf;padding:12px 4px;font-size:13px}
-nav button.on{color:#2dd4bf}
-section{display:none}section.on{display:grid;gap:12px}
-.note{font-size:12px;color:#8fa3bf;line-height:1.6}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:#0b1220;color:#e6edf7;display:flex;min-height:100vh}
+nav{width:180px;background:#0f1a2e;padding:16px 10px;flex-shrink:0}
+nav h1{font-size:17px;margin:4px 8px 2px}nav .ver{color:#7dd3fc;font-size:12px;margin:0 8px 16px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cbd5e1;padding:11px 10px;border-radius:8px;font-size:15px}
+nav button.on{background:#1d4ed8;color:#fff}main{flex:1;padding:18px;overflow:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:#111c31;border:1px solid #1e293b;border-radius:12px;padding:14px;margin:12px 0}
+.card b{font-size:22px}.muted{color:#94a3b8;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #1e293b;text-align:right}
+th:first-child,td:first-child{text-align:left}th{cursor:pointer;color:#7dd3fc}
+input,textarea,select{background:#0b1220;color:#e6edf7;border:1px solid #334155;border-radius:8px;padding:9px;width:100%;margin:4px 0}
+button.act{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:10px 14px;margin:4px 4px 4px 0}
+.tag{display:inline-block;background:#164e63;border-radius:6px;padding:2px 8px;font-size:12px;margin:2px}
+.warn{color:#fbbf24}section{display:none}section.on{display:block}
+@media(max-width:700px){nav{width:64px}nav button{font-size:12px;padding:10px 4px}nav h1{font-size:13px}}
 </style></head><body>
-<header><h1>Investment OS</h1><div class="sub">个人 AI 投资管理 · 公开演示版（虚构数据）</div></header>
+<nav><h1>Investment OS</h1><p class="ver">V3.0 · 虚构演示数据</p>
+<button data-s="dash" class="on">Dashboard</button><button data-s="port">Portfolio</button>
+<button data-s="research">AI Research</button><button data-s="opp">Opportunity</button>
+<button data-s="strat">Strategy Lab</button><button data-s="risk">Risk Control</button></nav>
 <main>
-<section id="overview" class="on">
-<div class="card"><h2>投资总览（虚构）</h2>
-<div class="row"><span>模拟净值</span><b>$10,070.00</b></div>
-<div class="row"><span>现金</span><span>$9,245.00</span></div>
-<div class="row"><span>累计收益</span><span class="up">+0.70%</span></div>
-<div class="row"><span>最大回撤</span><span class="down">-0.12%</span></div>
-<div class="row"><span>授权等级</span><span class="badge">L1 AI 建议（演示）</span></div></div>
-<div class="card"><h2>模拟持仓（虚构）</h2>
-<div class="row"><span>ACME ×15</span><span>$825.00</span></div>
-<div class="row"><span class="muted">真实账户数据不在此版本中</span><span></span></div></div>
-</section>
-<section id="research">
-<div class="card"><h2>公司研究档案</h2>
-<div class="row"><span>NVDA 研究报告 v1</span><span class="muted">公开资料</span></div>
-<div class="row"><span>假设 H1–H3 与证伪条件</span><span class="muted">已记录</span></div>
-<p class="note">研究档案保存在私人系统中，此公开版仅展示结构与公开摘要。</p></div>
-<div class="card"><h2>投资机会研究</h2><p class="note">AI / 半导体 / 光通信方向持续研究中，决策证据与审计记录在私人版。</p></div>
-</section>
-<section id="risk">
-<div class="card"><h2>交易执行与风险控制</h2>
-<div class="row"><span>L0 只读</span><span class="muted">账户查看</span></div>
-<div class="row"><span>L1 AI 建议</span><span class="badge">当前演示</span></div>
-<div class="row"><span>L2 人工审批</span><span class="muted">逐笔确认</span></div>
-<div class="row"><span>L3 受限自动</span><span class="muted">长期目标，未启用</span></div>
-<div class="row"><span>L4 全权自动</span><span class="down">禁用</span></div>
-<p class="note">真实交易禁用。券商级强制风控（资金隔离、Guardrails、Kill Switch）由券商系统执行；应用层 Risk Engine 为决策纪律与审计。</p></div>
-</section>
-<section id="tasks">
-<div class="card"><h2>Hammer 任务</h2>
-<div class="row"><span>NVDA 研究任务</span><span class="up">已完成</span></div>
-<div class="row"><span>后台只读连接器验收</span><span class="up">通过</span></div>
-<div class="row"><span>每周自主投资管理报告</span><span class="muted">模拟环境</span></div></div>
-</section>
+<section id="dash" class="on"><h2>Dashboard</h2><div class="grid" id="kpis"></div>
+<div class="card"><h3>净值曲线（虚构样本）</h3><canvas id="chart" width="640" height="200" style="width:100%"></canvas></div>
+<div class="card"><h3>待研究机会 / AI 任务 / 风险事件</h3><p id="dashNotes" class="muted"></p></div></section>
+<section id="port"><h2>Portfolio（本地录入，数据仅存本机）</h2>
+<p class="muted">模拟与真实严格隔离；真实账户接口预留、未授权不接入。CSV：symbol,qty,cost,price,type</p>
+<table id="ptable"><thead><tr><th data-k="symbol">代码</th><th data-k="qty">数量</th><th data-k="cost">成本</th><th data-k="price">现价</th><th>市值</th><th>盈亏</th><th>仓位%</th></tr></thead><tbody></tbody></table>
+<div class="grid"><input id="pSym" placeholder="代码 如 SPY"><input id="pQty" placeholder="数量" type="number">
+<input id="pCost" placeholder="成本价" type="number"><input id="pPrice" placeholder="现价" type="number">
+<select id="pType"><option>股票</option><option>ETF</option><option>期权</option><option>现金</option></select></div>
+<button class="act" id="pAdd">添加持仓</button>
+<textarea id="pCsv" rows="3" placeholder="粘贴 CSV 后点导入"></textarea>
+<button class="act" id="pImport">CSV 导入</button><p id="pSummary" class="muted"></p></section>
+<section id="research"><h2>AI Research（Muse API Adapter）</h2>
+<p><span class="tag">Quick 可用（异步邮件）</span><span class="tag">Deep 可用（Hammer）</span>
+<span class="tag warn">自动回传 未实现</span><span class="tag warn">流式 未实现</span>
+<span class="tag warn">远程取消/状态 未实现</span></p>
+<textarea id="rPrompt" rows="3" placeholder="自然语言研究任务（公开资料）"></textarea>
+<button class="act" id="rQuick">Quick 提交</button><button class="act" id="rDeep">Deep 提交</button>
+<p id="rState" class="muted">状态：未提交</p>
+<textarea id="rImport" rows="4" placeholder="粘贴回信 JSON 结果"></textarea>
+<button class="act" id="rImportBtn">导入结果</button><pre id="rOut"></pre>
+<div class="card"><h3>研究档案（公开示例）</h3><p>NVDA：FY27Q3 营收 $115.8B、毛利率 74.8%。完整逻辑/证伪/财报变化在 Muse 内部投研中心。</p></div></section>
+<section id="opp"><h2>Opportunity Center</h2><p class="muted">关注与假设（本机保存）；无虚假行情/信号。</p>
+<input id="oInput" placeholder="关注标的或研究线索"><button class="act" id="oAdd">添加</button><ul id="oList"></ul></section>
+<section id="strat"><h2>Strategy Lab</h2>
+<div class="card"><p>一万美元模拟实验独立运行，不与本页数据混用。</p>
+<p class="muted">样本：2026-12-21 买入 SPY 4 股 @ $730.85；12-24 净值 $10,037.52（+0.38%），最大回撤 -0.12%。</p></div>
+<textarea id="sNote" rows="3" placeholder="策略记录/复盘（本机保存）"></textarea>
+<button class="act" id="sSave">保存复盘</button><pre id="sOut"></pre></section>
+<section id="risk"><h2>Risk Control</h2>
+<div class="card"><p>五级授权：L0 只读 / L1 建议（当前）/ L2 人工审批 / L3 受限自动（未启用）/ L4 禁用。</p>
+<p>真实交易：<b class="warn">禁用</b>。应用层规则是纪律风控，<b>不是券商级强制风控</b>。</p>
+<p class="muted">模拟拦截：非白名单与超限信号曾被 Risk Engine 拦截。紧急停止：未触发。</p></div></section>
 </main>
-<nav>
-<button class="on" data-t="overview">总览</button><button data-t="research">研究</button>
-<button data-t="risk">风控</button><button data-t="tasks">任务</button>
-</nav>
 <script>
+const $=id=>document.getElementById(id);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
-document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
-b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')});
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$(b.dataset.s).classList.add('on');});
+let pos=JSON.parse(localStorage.getItem('v3-pos')||'[{"symbol":"SPY","qty":4,"cost":730.85,"price":740.23,"type":"ETF"},{"symbol":"CASH","qty":7076.6,"cost":1,"price":1,"type":"现金"}]');
+function savePos(){localStorage.setItem('v3-pos',JSON.stringify(pos));renderPos();}
+function renderPos(){const tb=document.querySelector('#ptable tbody');tb.innerHTML='';
+ const total=pos.reduce((a,p)=>a+p.qty*p.price,0);
+ pos.forEach(p=>{const mv=p.qty*p.price,pl=p.qty*(p.price-p.cost);
+  tb.innerHTML+='<tr><td>'+p.symbol+' <span class="muted">'+(p.type||'')+'</span></td><td>'+p.qty+'</td><td>'+p.cost+'</td><td>'+p.price+'</td><td>'+mv.toFixed(2)+'</td><td>'+pl.toFixed(2)+'</td><td>'+(total?(mv/total*100).toFixed(1):0)+'</td></tr>';});
+ const cash=pos.filter(p=>p.type==='现金').reduce((a,p)=>a+p.qty*p.price,0);
+ $('pSummary').textContent='总市值 $'+total.toFixed(2)+' · 现金比例 '+(total?(cash/total*100).toFixed(1):0)+'% · 持仓 '+pos.length+' 项';
+ $('kpis').innerHTML=[['资产净值','$'+total.toFixed(2)],['现金比例',(total?(cash/total*100).toFixed(1):0)+'%'],
+  ['历史收益','+0.38%（样本）'],['最大回撤','-0.12%（样本）'],['持仓数',pos.length],['AI 任务','邮件通道可用']]
+  .map(x=>'<div class="card"><div class="muted">'+x[0]+'</div><b>'+x[1]+'</b></div>').join('');
+ $('dashNotes').textContent='待研究：NVDA 假设证伪跟踪；AI 任务经 Mail Adapter 提交；风险事件：无。';}
+document.querySelectorAll('#ptable th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;
+ if(k){pos.sort((a,b)=>String(a[k]).localeCompare(String(b[k]),undefined,{numeric:true}));renderPos();}});
+$('pAdd').onclick=()=>{pos.push({symbol:$('pSym').value||'?',qty:+$('pQty').value||0,cost:+$('pCost').value||0,price:+$('pPrice').value||0,type:$('pType').value});savePos();};
+$('pImport').onclick=()=>{$('pCsv').value.trim().split('\n').forEach(l=>{const a=l.split(',');
+ if(a[0])pos.push({symbol:a[0].trim(),qty:+a[1]||0,cost:+a[2]||0,price:+a[3]||0,type:(a[4]||'股票').trim()});});savePos();};
+const cv=$('chart'),ctx=cv.getContext('2d');ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.beginPath();
+[10000,10012,9995,10020,10037].forEach((v,i)=>{const x=40+i*140,y=180-(v-9980)*2.2;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+function submit(mode){const p=$('rPrompt').value.trim();if(!p)return;const key='investment-os-'+Date.now();
+ const body=JSON.stringify({app:'investment-os',scope:'investment-os-test',title:mode+'研究',mode:mode,prompt:p,idempotency_key:key});
+ localStorage.setItem('claude-task:'+key,JSON.stringify({key:key,mode:mode,prompt:p,state:'awaiting-send'}));
+ $('rState').textContent='状态：待邮件客户端确认发送（'+mode+'）';
+ location.href='mailto:muse-l1rksean@muse.ai?subject='+encodeURIComponent('[HAMMER] '+mode+'研究')+'&body='+encodeURIComponent(body);}
+$('rQuick').onclick=()=>submit('quick');$('rDeep').onclick=()=>submit('deep');
+$('rImportBtn').onclick=()=>{try{const r=JSON.parse($('rImport').value);
+ if(!r.task_id||r.app!=='investment-os'||!r.status)throw new Error('格式/应用校验失败');
+ $('rOut').textContent=JSON.stringify(r,null,2);$('rState').textContent='状态：已导入 '+r.status;
+ }catch(e){$('rState').textContent='导入失败：'+e.message;}};
+let opp=JSON.parse(localStorage.getItem('v3-opp')||'["NVDA 假设证伪跟踪","QQQ 相对强弱观察"]');
+function renderOpp(){$('oList').innerHTML=opp.map(o=>'<li>'+o+'</li>').join('');localStorage.setItem('v3-opp',JSON.stringify(opp));}
+$('oAdd').onclick=()=>{if($('oInput').value)opp.push($('oInput').value);renderOpp();};
+$('sSave').onclick=()=>{localStorage.setItem('v3-strat',$('sNote').value);$('sOut').textContent='已保存（本机）';};
+$('sNote').value=localStorage.getItem('v3-strat')||'';
+renderPos();renderOpp();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script><section><h2>AI Command Center</h2><p>状态：<b>未连接</b>（API Gateway 待合规部署）。此处未来提交研究任务、查看任务历史。</p></section>
-<section><h2>研究档案</h2><p>NVDA 公开财报摘要（FY27Q3 营收 $115.8B、毛利率 74.8%）为公开资料示例；完整档案在 Muse 内部版。</p></section>
-<section><h2>市场研究 / 资产分析</h2><p>状态：<b>未连接</b>真实账户与实时行情，不展示虚假数据。</p></section>
-<section><h2>风险控制</h2><p>五级授权 L0–L4，L4 禁用；真实交易禁用。限额由用户控制，AI 无放宽权限。</p></section><section><h2>Hammer Mail Adapter</h2>
-<textarea id="taskInput" rows="3" style="width:100%" placeholder="输入 AI 研究任务（公开资料）"></textarea>
-<button id="genMail">生成任务邮件</button>
-<p id="taskState">状态：未提交（服务端确认前不显示已提交/执行中）</p>
-<textarea id="importJson" rows="4" style="width:100%" placeholder="粘贴回信中的 JSON 结果"></textarea>
-<button id="importBtn">导入结果</button><pre id="resultView"></pre></section>
-<script>
-document.getElementById('genMail').onclick=()=>{const p=document.getElementById('taskInput').value.trim();if(!p)return;
- const key='pwa-'+Date.now();const body=JSON.stringify({app:'investment-os',scope:'investment-os-test',title:'PWA研究任务',prompt:p,idempotency_key:key});
- localStorage.setItem('task:'+key,JSON.stringify({key,prompt:p,state:'awaiting-send',ts:Date.now()}));
- document.getElementById('taskState').textContent='状态：待你在邮件客户端确认发送（key='+key+'）';
- location.href='mailto:muse-l1rksean@muse.ai?subject='+encodeURIComponent('[HAMMER] 研究任务')+'&body='+encodeURIComponent(body);};
-document.getElementById('importBtn').onclick=()=>{try{const r=JSON.parse(document.getElementById('importJson').value);
- if(!r.task_id||r.app!=='investment-os'||!r.status)throw new Error('格式/应用范围校验失败');
- document.getElementById('resultView').textContent=JSON.stringify(r,null,2);
- document.getElementById('taskState').textContent='状态：已导入结果 '+r.status;}catch(e){
- document.getElementById('taskState').textContent='导入失败：'+e.message;}};
-</script><script>
-// API Gateway adapter layer (V2.0): future deployment plugs in here, no frontend rewrite.
-window.GatewayAdapter={baseUrl:null, // set after compliant deployment, e.g. https://<worker>.workers.dev
- async submitTask(t){ if(!this.baseUrl) throw new Error("API Gateway 未连接"); },
- async getTask(id){ if(!this.baseUrl) throw new Error("API Gateway 未连接"); }};
 </script></body></html>
