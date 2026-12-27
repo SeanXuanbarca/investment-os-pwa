@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Investment OS</title>
+<title>Investment OS V2.0</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -67,4 +67,12 @@ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
 document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
 b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script><section><h2>AI Command Center</h2><p>状态：<b>未连接</b>（API Gateway 待合规部署）。此处未来提交研究任务、查看任务历史。</p></section>
+<section><h2>研究档案</h2><p>NVDA 公开财报摘要（FY27Q3 营收 $115.8B、毛利率 74.8%）为公开资料示例；完整档案在 Muse 内部版。</p></section>
+<section><h2>市场研究 / 资产分析</h2><p>状态：<b>未连接</b>真实账户与实时行情，不展示虚假数据。</p></section>
+<section><h2>风险控制</h2><p>五级授权 L0–L4，L4 禁用；真实交易禁用。限额由用户控制，AI 无放宽权限。</p></section><script>
+// API Gateway adapter layer (V2.0): future deployment plugs in here, no frontend rewrite.
+window.GatewayAdapter={baseUrl:null, // set after compliant deployment, e.g. https://<worker>.workers.dev
+ async submitTask(t){ if(!this.baseUrl) throw new Error("API Gateway 未连接"); },
+ async getTask(id){ if(!this.baseUrl) throw new Error("API Gateway 未连接"); }};
 </script></body></html>
