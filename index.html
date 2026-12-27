@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Investment OS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1220">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC",sans-serif;background:#0b1220;color:#e6edf7}
+header{padding:20px 16px 8px}h1{font-size:22px;margin:0}.sub{color:#8fa3bf;font-size:13px;margin-top:4px}
+main{padding:12px 16px 90px;display:grid;gap:12px;max-width:760px;margin:auto}
+.card{background:#121c2e;border:1px solid #1e2c45;border-radius:16px;padding:16px}
+.card h2{font-size:15px;margin:0 0 10px;color:#2dd4bf}
+.row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px;border-bottom:1px solid #1a2740}
+.row:last-child{border:0}.muted{color:#8fa3bf}.up{color:#34d399}.down{color:#f87171}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;background:#12312b;color:#2dd4bf;font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0e1728;border-top:1px solid #1e2c45;display:flex}
+nav button{flex:1;background:none;border:0;color:#8fa3bf;padding:12px 4px;font-size:13px}
+nav button.on{color:#2dd4bf}
+section{display:none}section.on{display:grid;gap:12px}
+.note{font-size:12px;color:#8fa3bf;line-height:1.6}
+</style></head><body>
+<header><h1>Investment OS</h1><div class="sub">个人 AI 投资管理 · 公开演示版（虚构数据）</div></header>
+<main>
+<section id="overview" class="on">
+<div class="card"><h2>投资总览（虚构）</h2>
+<div class="row"><span>模拟净值</span><b>$10,070.00</b></div>
+<div class="row"><span>现金</span><span>$9,245.00</span></div>
+<div class="row"><span>累计收益</span><span class="up">+0.70%</span></div>
+<div class="row"><span>最大回撤</span><span class="down">-0.12%</span></div>
+<div class="row"><span>授权等级</span><span class="badge">L1 AI 建议（演示）</span></div></div>
+<div class="card"><h2>模拟持仓（虚构）</h2>
+<div class="row"><span>ACME ×15</span><span>$825.00</span></div>
+<div class="row"><span class="muted">真实账户数据不在此版本中</span><span></span></div></div>
+</section>
+<section id="research">
+<div class="card"><h2>公司研究档案</h2>
+<div class="row"><span>NVDA 研究报告 v1</span><span class="muted">公开资料</span></div>
+<div class="row"><span>假设 H1–H3 与证伪条件</span><span class="muted">已记录</span></div>
+<p class="note">研究档案保存在私人系统中，此公开版仅展示结构与公开摘要。</p></div>
+<div class="card"><h2>投资机会研究</h2><p class="note">AI / 半导体 / 光通信方向持续研究中，决策证据与审计记录在私人版。</p></div>
+</section>
+<section id="risk">
+<div class="card"><h2>交易执行与风险控制</h2>
+<div class="row"><span>L0 只读</span><span class="muted">账户查看</span></div>
+<div class="row"><span>L1 AI 建议</span><span class="badge">当前演示</span></div>
+<div class="row"><span>L2 人工审批</span><span class="muted">逐笔确认</span></div>
+<div class="row"><span>L3 受限自动</span><span class="muted">长期目标，未启用</span></div>
+<div class="row"><span>L4 全权自动</span><span class="down">禁用</span></div>
+<p class="note">真实交易禁用。券商级强制风控（资金隔离、Guardrails、Kill Switch）由券商系统执行；应用层 Risk Engine 为决策纪律与审计。</p></div>
+</section>
+<section id="tasks">
+<div class="card"><h2>Hammer 任务</h2>
+<div class="row"><span>NVDA 研究任务</span><span class="up">已完成</span></div>
+<div class="row"><span>后台只读连接器验收</span><span class="up">通过</span></div>
+<div class="row"><span>每周自主投资管理报告</span><span class="muted">模拟环境</span></div></div>
+</section>
+</main>
+<nav>
+<button class="on" data-t="overview">总览</button><button data-t="research">研究</button>
+<button data-t="risk">风控</button><button data-t="tasks">任务</button>
+</nav>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
