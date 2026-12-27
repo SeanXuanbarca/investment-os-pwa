@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Engine 网络诊断</title></head><body style="font-family:sans-serif;padding:16px">
+<h2>一键网络诊断（不下载完整模型）</h2>
+<button id="run">开始检测</button> <button id="copy">复制诊断结果</button>
+<pre id="out"></pre>
+<script>
+const $=id=>document.getElementById(id);let report={};
+async function probe(name,url,opts={}){const t0=performance.now();
+ try{const r=await fetch(url,{...opts,signal:AbortSignal.timeout(20000)});
+  const buf=await r.arrayBuffer();
+  report[name]={status:r.status,ok:r.ok,bytes:buf.byteLength,ms:Math.round(performance.now()-t0),
+   finalUrl:r.url.slice(0,120),cors:'passed'};
+ }catch(e){report[name]={error:String(e),ms:Math.round(performance.now()-t0)};}}
+$('run').onclick=async()=>{report={time:new Date().toISOString(),ua:navigator.userAgent,
+ webgpu:!!navigator.gpu,swControlled:!!navigator.serviceWorker?.controller};
+ $('out').textContent='检测中…';
+ await probe('transformers_js_module','https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js',{headers:{Range:'bytes=0-1023'}});
+ await probe('hf_config_json','https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/main/config.json');
+ await probe('hf_tokenizer_config','https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/main/tokenizer_config.json');
+ await probe('hf_onnx_range_1kb','https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/resolve/main/onnx/model_q4f16.onnx',{headers:{Range:'bytes=0-1023'}});
+ await probe('hf_onnx_community_config','https://huggingface.co/onnx-community/SmolLM2-360M-Instruct-ONNX/resolve/main/config.json');
+ try{const est=await navigator.storage.estimate();
+  report.storage={quotaMB:Math.round(est.quota/1048576),usageMB:Math.round(est.usage/1048576)};}catch(e){report.storage={error:String(e)}}
+ report.cacheNames=await caches.keys().catch(()=>[]);
+ $('out').textContent=JSON.stringify(report,null,2);};
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent);
+</script></body></html>
