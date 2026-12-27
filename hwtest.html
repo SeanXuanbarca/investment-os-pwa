@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPad 硬件检测</title></head><body style="font-family:sans-serif;padding:16px">
+<h2>Local Engine 硬件检测（不下载模型）</h2><pre id="out">检测中…</pre>
+<script>(async()=>{const o={ua:navigator.userAgent,webgpu:!!navigator.gpu,wasm:typeof WebAssembly!=='undefined',
+deviceMemory:navigator.deviceMemory||'未知',hardwareConcurrency:navigator.hardwareConcurrency};
+if(navigator.gpu){try{const a=await navigator.gpu.requestAdapter();
+o.adapter=!!a;o.shaderF16=!!a?.features?.has('shader-f16');
+o.limits=a?{maxBufferSize:a.limits.maxBufferSize,maxStorageBufferBindingSize:a.limits.maxStorageBufferBindingSize}:null;
+}catch(e){o.error=String(e)}}
+document.getElementById('out').textContent=JSON.stringify(o,null,2);})();</script></body></html>
