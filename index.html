@@ -70,7 +70,24 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script><section><h2>AI Command Center</h2><p>状态：<b>未连接</b>（API Gateway 待合规部署）。此处未来提交研究任务、查看任务历史。</p></section>
 <section><h2>研究档案</h2><p>NVDA 公开财报摘要（FY27Q3 营收 $115.8B、毛利率 74.8%）为公开资料示例；完整档案在 Muse 内部版。</p></section>
 <section><h2>市场研究 / 资产分析</h2><p>状态：<b>未连接</b>真实账户与实时行情，不展示虚假数据。</p></section>
-<section><h2>风险控制</h2><p>五级授权 L0–L4，L4 禁用；真实交易禁用。限额由用户控制，AI 无放宽权限。</p></section><script>
+<section><h2>风险控制</h2><p>五级授权 L0–L4，L4 禁用；真实交易禁用。限额由用户控制，AI 无放宽权限。</p></section><section><h2>Hammer Mail Adapter</h2>
+<textarea id="taskInput" rows="3" style="width:100%" placeholder="输入 AI 研究任务（公开资料）"></textarea>
+<button id="genMail">生成任务邮件</button>
+<p id="taskState">状态：未提交（服务端确认前不显示已提交/执行中）</p>
+<textarea id="importJson" rows="4" style="width:100%" placeholder="粘贴回信中的 JSON 结果"></textarea>
+<button id="importBtn">导入结果</button><pre id="resultView"></pre></section>
+<script>
+document.getElementById('genMail').onclick=()=>{const p=document.getElementById('taskInput').value.trim();if(!p)return;
+ const key='pwa-'+Date.now();const body=JSON.stringify({app:'investment-os',scope:'investment-os-test',title:'PWA研究任务',prompt:p,idempotency_key:key});
+ localStorage.setItem('task:'+key,JSON.stringify({key,prompt:p,state:'awaiting-send',ts:Date.now()}));
+ document.getElementById('taskState').textContent='状态：待你在邮件客户端确认发送（key='+key+'）';
+ location.href='mailto:muse-l1rksean@muse.ai?subject='+encodeURIComponent('[HAMMER] 研究任务')+'&body='+encodeURIComponent(body);};
+document.getElementById('importBtn').onclick=()=>{try{const r=JSON.parse(document.getElementById('importJson').value);
+ if(!r.task_id||r.app!=='investment-os'||!r.status)throw new Error('格式/应用范围校验失败');
+ document.getElementById('resultView').textContent=JSON.stringify(r,null,2);
+ document.getElementById('taskState').textContent='状态：已导入结果 '+r.status;}catch(e){
+ document.getElementById('taskState').textContent='导入失败：'+e.message;}};
+</script><script>
 // API Gateway adapter layer (V2.0): future deployment plugs in here, no frontend rewrite.
 window.GatewayAdapter={baseUrl:null, // set after compliant deployment, e.g. https://<worker>.workers.dev
  async submitTask(t){ if(!this.baseUrl) throw new Error("API Gateway 未连接"); },
