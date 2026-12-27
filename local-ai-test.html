@@ -32,7 +32,10 @@ $('dl').onclick=async()=>{abort=false;gen=null;const t0=performance.now();
  try{const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2/dist/transformers.min.js');
  gen=await pipeline('text-generation',$('model').value,{dtype:'q4f16',device:hw.webgpu?'webgpu':'wasm',
   progress_callback:p=>{if(abort)throw new Error('用户取消');
-   if(p.status==='progress')$('prog').textContent='下载 '+(p.file||'')+' '+Math.round(p.progress||0)+'%';}});
+   const mb=b=>(b/1048576).toFixed(1)+'MB';
+   if(p.status==='progress')$('prog').textContent='[模型下载] '+(p.file||'')+' '+mb(p.loaded||0)+' / '+mb(p.total||0)+' ('+Math.round(p.progress||0)+'%)';
+   else if(p.status==='done')$('prog').textContent='[下载完成] '+(p.file||'');
+   else $('prog').textContent='[阶段] '+p.status+' '+(p.file||'');}});
  loadMs=Math.round(performance.now()-t0);
  $('prog').textContent='初始化完成，总耗时 '+(loadMs/1000).toFixed(1)+'s';
  }catch(e){$('prog').textContent='错误诊断：'+e.message;}};
