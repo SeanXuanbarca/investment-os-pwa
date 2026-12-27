@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local Engine 测试</title></head><body style="font-family:sans-serif;padding:16px">
+<h2>Local Engine 测试（手动下载，未确认不下载）</h2>
+<pre id="hw">检测中…</pre>
+<p>模型：Qwen2.5-0.5B-Instruct（量化，约数百 MB）/ 备用 SmolLM2-360M。仅轻量问答与技术测试。</p>
+<button id="dl">手动开始下载并加载</button> <button id="cancel">取消</button> <button id="del">删除模型缓存</button>
+<p id="prog"></p>
+<textarea id="q" rows="2" style="width:100%" placeholder="输入中文问题"></textarea>
+<button id="ask">提问</button><pre id="out"></pre><pre id="metrics"></pre>
+<script type="module">
+const $=id=>document.getElementById(id);
+const hw={webgpu:!!navigator.gpu,wasm:typeof WebAssembly!=='undefined',cores:navigator.hardwareConcurrency};
+if(navigator.gpu){const a=await navigator.gpu.requestAdapter().catch(()=>null);
+ hw.adapter=!!a;hw.shaderF16=!!a?.features?.has('shader-f16');}
+$('hw').textContent=JSON.stringify(hw,null,2);
+let gen=null,abort=false;
+$('cancel').onclick=()=>{abort=true;$('prog').textContent='已请求取消（当前文件下载完成后停止）';};
+$('del').onclick=async()=>{for(const k of await caches.keys())await caches.delete(k);
+ gen=null;$('prog').textContent='缓存已删除，模型已释放';};
+$('dl').onclick=async()=>{abort=false;const t0=performance.now();
+ try{const {pipeline}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3/dist/transformers.min.js');
+ gen=await pipeline('text-generation','onnx-community/Qwen2.5-0.5B-Instruct',
+  {dtype:'q4',device:hw.webgpu?'webgpu':'wasm',
+   progress_callback:p=>{if(abort)throw new Error('cancelled');
+     $('prog').textContent='下载 '+(p.file||'')+' '+Math.round(p.progress||0)+'%';}});
+ $('prog').textContent='加载完成，用时 '+((performance.now()-t0)/1000).toFixed(1)+'s';
+ }catch(e){$('prog').textContent='失败/取消：'+e.message;}};
+$('ask').onclick=async()=>{if(!gen){$('out').textContent='模型未加载';return;}
+ const t0=performance.now();let first=null,tokens=0,out='';
+ const msgs=[{role:'user',content:$('q').value}];
+ const res=await gen(msgs,{max_new_tokens:128,do_sample:false,
+  callback_function:()=>{if(!first)first=performance.now();tokens++;}});
+ out=res[0].generated_text.at(-1).content;$('out').textContent=out;
+ $('metrics').textContent=JSON.stringify({first_token_ms:first?Math.round(first-t0):null,
+  total_ms:Math.round(performance.now()-t0),tokens},null,2);};
+</script></body></html>
