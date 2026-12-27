@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Investment OS V3.0</title><link rel="manifest" href="manifest.webmanifest">
+<title>Investment OS V3.1</title><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:#0b1220;color:#e6edf7;display:flex;min-height:100vh}
@@ -19,7 +19,7 @@ button.act{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:10px
 .warn{color:#fbbf24}section{display:none}section.on{display:block}
 @media(max-width:700px){nav{width:64px}nav button{font-size:12px;padding:10px 4px}nav h1{font-size:13px}}
 </style></head><body>
-<nav><h1>Investment OS</h1><p class="ver">V3.0 · 虚构演示数据</p>
+<nav><h1>Investment OS</h1><p class="ver">V3.1 · 虚构演示数据</p>
 <button data-s="dash" class="on">Dashboard</button><button data-s="port">Portfolio</button>
 <button data-s="research">AI Research</button><button data-s="opp">Opportunity</button>
 <button data-s="strat">Strategy Lab</button><button data-s="risk">Risk Control</button></nav>
@@ -36,7 +36,10 @@ button.act{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:10px
 <button class="act" id="pAdd">添加持仓</button>
 <textarea id="pCsv" rows="3" placeholder="粘贴 CSV 后点导入"></textarea>
 <button class="act" id="pImport">CSV 导入</button><p id="pSummary" class="muted"></p></section>
-<section id="research"><h2>AI Research（Muse API Adapter）</h2>
+<div class="card"><h3>Market Data（来源与状态）</h3>
+<p class="muted">SEC EDGAR 官方披露/财务：服务端经 Hammer 获取（浏览器直连无 CORS，已实测）；价格：手动更新收盘价并标注日期，不使用虚构实时行情。Stooq/Nasdaq 公开接口当前不可用（实测拦截/无响应），不绕过。</p>
+<button class="act" id="navSnap">记录今日净值快照</button> <button class="act" id="csvExport">导出持仓 CSV</button>
+<pre id="navHist"></pre></div><section id="research"><h2>AI Research（Muse API Adapter）</h2>
 <p><span class="tag">Quick 可用（异步邮件）</span><span class="tag">Deep 可用（Hammer）</span>
 <span class="tag warn">自动回传 未实现</span><span class="tag warn">流式 未实现</span>
 <span class="tag warn">远程取消/状态 未实现</span></p>
@@ -97,6 +100,14 @@ function renderOpp(){$('oList').innerHTML=opp.map(o=>'<li>'+o+'</li>').join('');
 $('oAdd').onclick=()=>{if($('oInput').value)opp.push($('oInput').value);renderOpp();};
 $('sSave').onclick=()=>{localStorage.setItem('v3-strat',$('sNote').value);$('sOut').textContent='已保存（本机）';};
 $('sNote').value=localStorage.getItem('v3-strat')||'';
+$('navSnap').onclick=()=>{const total=pos.reduce((a,p)=>a+p.qty*p.price,0);
+ let hist=JSON.parse(localStorage.getItem('v3-nav')||'[]');
+ hist.push({date:new Date().toISOString().slice(0,10),nav:+total.toFixed(2)});
+ localStorage.setItem('v3-nav',JSON.stringify(hist));
+ $('navHist').textContent=hist.map(x=>x.date+'  $'+x.nav).join('\n');};
+$('csvExport').onclick=()=>{const csv='symbol,qty,cost,price,type\n'+pos.map(p=>[p.symbol,p.qty,p.cost,p.price,p.type].join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+ a.download='portfolio.csv';a.click();};
 renderPos();renderOpp();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
