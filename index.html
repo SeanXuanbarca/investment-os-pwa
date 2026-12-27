@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Investment OS V3.1</title><link rel="manifest" href="manifest.webmanifest">
+<title>Investment OS V3.2</title><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:#0b1220;color:#e6edf7;display:flex;min-height:100vh}
@@ -19,10 +19,10 @@ button.act{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:10px
 .warn{color:#fbbf24}section{display:none}section.on{display:block}
 @media(max-width:700px){nav{width:64px}nav button{font-size:12px;padding:10px 4px}nav h1{font-size:13px}}
 </style></head><body>
-<nav><h1>Investment OS</h1><p class="ver">V3.1 · 虚构演示数据</p>
+<nav><h1>Investment OS</h1><p class="ver">V3.2 · 虚构演示数据</p>
 <button data-s="dash" class="on">Dashboard</button><button data-s="port">Portfolio</button>
 <button data-s="research">AI Research</button><button data-s="opp">Opportunity</button>
-<button data-s="strat">Strategy Lab</button><button data-s="risk">Risk Control</button></nav>
+<button data-s="strat">Strategy Lab</button><button data-s="risk">Risk Control</button><button data-s="intel">Market Intel</button><button data-s="journal">Decision Journal</button><button data-s="perf">AI Performance</button></nav>
 <main>
 <section id="dash" class="on"><h2>Dashboard</h2><div class="grid" id="kpis"></div>
 <div class="card"><h3>净值曲线（虚构样本）</h3><canvas id="chart" width="640" height="200" style="width:100%"></canvas></div>
@@ -60,7 +60,27 @@ button.act{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:10px
 <div class="card"><p>五级授权：L0 只读 / L1 建议（当前）/ L2 人工审批 / L3 受限自动（未启用）/ L4 禁用。</p>
 <p>真实交易：<b class="warn">禁用</b>。应用层规则是纪律风控，<b>不是券商级强制风控</b>。</p>
 <p class="muted">模拟拦截：非白名单与超限信号曾被 Risk Engine 拦截。紧急停止：未触发。</p></div></section>
-</main>
+<section id="intel"><h2>Market Intelligence / Opportunity Scanner</h2>
+<p class="muted">数据经 Muse 研究通道获取并标注来源/时间/延迟状态；自动同步未实现，JSON 导入。无可靠行情时显示缺失。</p>
+<div class="card"><h3>样本机会记录（结构化）</h3>
+<p><b>NVDA</b> · 依据：FY27Q3 营收 $115.8B、毛利率 74.8%（官方业绩发布，2026-11）；
+潜在收益来源：AI 资本开支延续；主要风险：估值高、客户集中、长期债务上升；
+反面证据：毛利率指引 71–72% 环比回落；证伪条件：营收增速连续两季低于指引下限或毛利率跌破 70%。
+不因价格下跌自动判定买入。</p></div>
+<div class="card"><h3>Investment Thesis（版本保留）</h3>
+<p>H1 需求延续（支持：指引 $130B）；H2 毛利率守住 70%（跟踪中）；H3 现金转化改善（待证）。
+历次变化只追加、不覆盖原始判断。</p></div></section>
+<section id="journal"><h2>Decision Journal（只追加，禁止事后修改）</h2>
+<div class="card"><p><b>2026-12-21</b> · SPY 参考价 $730.85（Nasdaq 实时 ask）· 判断：波段做多指数 ·
+模拟操作：买入 4 股（约29%仓位）· 风险：单标的集中、回撤纪律 -8% 复核 ·
+预期周期：数周 · 后续：12-24 净值 $10,037.52。</p></div>
+<textarea id="jNote" rows="2" placeholder="追加决策记录（本机，只追加）"></textarea>
+<button class="act" id="jAdd">追加记录</button><pre id="jOut"></pre></section>
+<section id="perf"><h2>AI Performance</h2>
+<div class="card"><p>权重：风险控制 30% · 风险调整收益 25% · 判断准确性 20% · 一致性 15% · 证据质量 10%。
+基准 SPY/QQQ 总回报，观察周期滚动 90 天。</p>
+<p><b>样本不足</b>（当前模拟决策样本 1 笔），不生成综合评分。</p>
+<p class="muted">已有实证：最大回撤 -0.12%、现金纪律、无虚构成交、信号事前记录。</p></div></section></main>
 <script>
 const $=id=>document.getElementById(id);
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
@@ -108,6 +128,10 @@ $('navSnap').onclick=()=>{const total=pos.reduce((a,p)=>a+p.qty*p.price,0);
 $('csvExport').onclick=()=>{const csv='symbol,qty,cost,price,type\n'+pos.map(p=>[p.symbol,p.qty,p.cost,p.price,p.type].join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
  a.download='portfolio.csv';a.click();};
-renderPos();renderOpp();
+let journal=JSON.parse(localStorage.getItem('v32-journal')||'[]');
+function renderJ(){$('jOut').textContent=journal.join('\n');}
+$('jAdd').onclick=()=>{if($('jNote').value){journal.push(new Date().toISOString()+' '+$('jNote').value);
+ localStorage.setItem('v32-journal',JSON.stringify(journal));renderJ();}};
+renderJ();renderPos();renderOpp();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
