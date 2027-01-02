@@ -1,12 +1,12 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Investment OS V3.5</title><link rel="manifest" href="manifest.webmanifest">
+<title>Investment OS V3.6</title><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#13233f;--muted:#5b6b82;--paper:#faf7f0;--card:#ffffff;--line:#e5ddcb;
---navy:#0f2a52;--teal:#0d9488;--teal-d:#0f766e;--sky:#0284c7;--amber:#b45309;--red:#b91c1c;--green:#15803d}
-body{margin:0;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:var(--paper);color:var(--ink);display:flex;min-height:100vh}
+:root{--ink:#0b2833;--muted:#475d65;--subtle:#839297;--paper:#faf6ec;--card:#ffffff;--line:#d7dbdd;--line-soft:#eaeced;--surface-subtle:#f3f3f3;--accent-tint:#dbeaea;
+--navy:#0f2a52;--teal:#016a71;--teal-d:#01545a;--teal-bright:#32b8c6;--sky:#0284c7;--amber:#b45309;--red:#a23544;--green:#016b1d}
+body{margin:0;font-size:15px;line-height:1.55;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:var(--paper);color:var(--ink);display:flex;min-height:100vh}
 nav{width:196px;background:linear-gradient(180deg,#0f2a52,#123a6b);padding:20px 12px;flex-shrink:0;color:#dbeafe}
 nav h1{font-size:19px;margin:2px 10px 2px;letter-spacing:.4px;color:#fff}
 nav .ver{color:#7dd3fc;font-size:12px;margin:0 10px 18px}
@@ -15,11 +15,11 @@ nav button:hover{background:rgba(255,255,255,.08)}
 nav button.on{background:var(--teal);color:#fff;font-weight:600}
 nav .foot{margin:22px 10px 0;font-size:12px;color:#93b4d8;line-height:1.6}
 main{flex:1;padding:22px 26px;overflow:auto;max-width:1180px}
-h2{font-size:24px;margin:2px 0 6px;letter-spacing:.3px}
+h2{font-size:26px;line-height:1.25;margin:2px 0 6px;letter-spacing:.3px}
 h3{font-size:16px;margin:0 0 8px}
-.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(19,35,63,.05)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0;box-shadow:0 1px 2px rgba(11,40,51,.04),0 4px 14px rgba(11,40,51,.04)}
 .card b.big{font-size:24px}
 .muted{color:var(--muted);font-size:13px;line-height:1.65}
 .hero{background:linear-gradient(120deg,#0f2a52 0%,#0e4a6e 55%,#0d9488 130%);color:#eaf6ff;border:0;border-radius:20px;padding:22px 24px;margin:14px 0;box-shadow:0 8px 24px rgba(15,42,82,.22)}
@@ -29,18 +29,18 @@ h3{font-size:16px;margin:0 0 8px}
 .pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 13px;font-size:13px}
 .dot{width:9px;height:9px;border-radius:50%;background:#fbbf24;display:inline-block}
 .dot.ok{background:#34d399}.dot.bad{background:#f87171}
-table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
 th:first-child,td:first-child{text-align:left}th{cursor:pointer;color:var(--sky);font-size:13px}
-input,textarea,select{background:#fff;color:var(--ink);border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;width:100%;margin:5px 0;font-size:15px}
+input,textarea,select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 13px;width:100%;margin:5px 0;font-size:15px}
 input:focus,textarea:focus{outline:2px solid #99e5da;border-color:var(--teal)}
-button.act{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 18px;margin:5px 6px 5px 0;font-size:15px;font-weight:600;cursor:pointer}
+button.act{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 20px;margin:5px 6px 5px 0;font-size:15px;font-weight:600;cursor:pointer}
 button.act:hover{background:var(--teal-d)}
 button.ghost{background:#fff;color:var(--navy);border:1px solid #cbd5e1}
 button.ghost:hover{background:#f1f5f9}
 .hero button.act{background:#fff;color:var(--navy)}
 .hero button.act:hover{background:#e0f2fe}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.chip{background:#ecfdf5;border:1px solid #a7e8d8;color:var(--teal-d);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.chip{background:var(--accent-tint);border:1px solid #bcd8d8;color:var(--teal-d);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
 .chip:hover{background:#d1fae5}
 .tag{display:inline-block;background:#e0f2fe;color:#075985;border-radius:6px;padding:2px 9px;font-size:12px;margin:2px}
 .tag.warn{background:#fef3c7;color:var(--amber)}
@@ -53,7 +53,7 @@ section{display:none}section.on{display:block}
 .task.completed .st{background:#dcfce7;color:var(--green)}
 .task.pending .st{background:#fef3c7;color:var(--amber)}
 .task.claimed .st{background:#e0f2fe;color:#075985}
-.result{line-height:1.75;font-size:15px;margin-top:8px}
+.result{line-height:1.7;font-size:15px;max-width:72ch;margin-top:8px}
 .result p{margin:6px 0}.result ul{margin:6px 0;padding-left:22px}.result li{margin:3px 0}
 pre{white-space:pre-wrap;line-height:1.6;font-size:13px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
 
@@ -85,7 +85,7 @@ button.act.done{background:var(--green)!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:700px){nav{width:70px;padding:14px 6px}nav button{font-size:12px;padding:10px 4px;text-align:center}nav h1{font-size:13px}nav .ver,nav .foot{display:none}main{padding:16px}}
 </style></head><body>
-<nav><h1>Investment OS</h1><p class="ver">V3.5 · 网关已接入</p>
+<nav><h1>Investment OS</h1><p class="ver">V3.6 · 网关已接入</p>
 <button data-s="dash" class="on">总览</button><button data-s="research">AI 研究</button><button data-s="port">持仓（本机）</button>
 <button data-s="opp">机会</button><button data-s="strat">策略实验室</button><button data-s="risk">风险控制</button><button data-s="intel">市场情报</button><button data-s="journal">决策日志</button><button data-s="perf">AI 表现</button>
 <p class="foot">真实 Agent 经 API Gateway 后台执行研究任务。<br>公开版不含真实持仓与凭证。</p></nav>
