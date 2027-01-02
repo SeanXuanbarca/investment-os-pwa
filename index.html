@@ -1,130 +1,186 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Investment OS V3.3</title><link rel="manifest" href="manifest.webmanifest">
+<title>Investment OS V3.4</title><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:#0b1220;color:#e6edf7;display:flex;min-height:100vh}
-nav{width:180px;background:#0f1a2e;padding:16px 10px;flex-shrink:0}
-nav h1{font-size:17px;margin:4px 8px 2px}nav .ver{color:#7dd3fc;font-size:12px;margin:0 8px 16px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cbd5e1;padding:11px 10px;border-radius:8px;font-size:15px}
-nav button.on{background:#1d4ed8;color:#fff}main{flex:1;padding:18px;overflow:auto}
+*{box-sizing:border-box}
+:root{--ink:#13233f;--muted:#5b6b82;--paper:#faf7f0;--card:#ffffff;--line:#e5ddcb;
+--navy:#0f2a52;--teal:#0d9488;--teal-d:#0f766e;--sky:#0284c7;--amber:#b45309;--red:#b91c1c;--green:#15803d}
+body{margin:0;font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;background:var(--paper);color:var(--ink);display:flex;min-height:100vh}
+nav{width:196px;background:linear-gradient(180deg,#0f2a52,#123a6b);padding:20px 12px;flex-shrink:0;color:#dbeafe}
+nav h1{font-size:19px;margin:2px 10px 2px;letter-spacing:.4px;color:#fff}
+nav .ver{color:#7dd3fc;font-size:12px;margin:0 10px 18px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#c7d7ee;padding:11px 12px;border-radius:10px;font-size:15px;margin:2px 0;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.08)}
+nav button.on{background:var(--teal);color:#fff;font-weight:600}
+nav .foot{margin:22px 10px 0;font-size:12px;color:#93b4d8;line-height:1.6}
+main{flex:1;padding:22px 26px;overflow:auto;max-width:1180px}
+h2{font-size:24px;margin:2px 0 6px;letter-spacing:.3px}
+h3{font-size:16px;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.card{background:#111c31;border:1px solid #1e293b;border-radius:12px;padding:14px;margin:12px 0}
-.card b{font-size:22px}.muted{color:#94a3b8;font-size:13px}
-table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #1e293b;text-align:right}
-th:first-child,td:first-child{text-align:left}th{cursor:pointer;color:#7dd3fc}
-input,textarea,select{background:#0b1220;color:#e6edf7;border:1px solid #334155;border-radius:8px;padding:9px;width:100%;margin:4px 0}
-button.act{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:10px 14px;margin:4px 4px 4px 0}
-.tag{display:inline-block;background:#164e63;border-radius:6px;padding:2px 8px;font-size:12px;margin:2px}
-.warn{color:#fbbf24}section{display:none}section.on{display:block}
-@media(max-width:700px){nav{width:64px}nav button{font-size:12px;padding:10px 4px}nav h1{font-size:13px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(19,35,63,.05)}
+.card b.big{font-size:24px}
+.muted{color:var(--muted);font-size:13px;line-height:1.65}
+.hero{background:linear-gradient(120deg,#0f2a52 0%,#0e4a6e 55%,#0d9488 130%);color:#eaf6ff;border:0;border-radius:20px;padding:22px 24px;margin:14px 0;box-shadow:0 8px 24px rgba(15,42,82,.22)}
+.hero h3{color:#fff;font-size:20px;margin-bottom:6px}
+.hero p{margin:4px 0;line-height:1.65;font-size:14px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 13px;font-size:13px}
+.dot{width:9px;height:9px;border-radius:50%;background:#fbbf24;display:inline-block}
+.dot.ok{background:#34d399}.dot.bad{background:#f87171}
+table{width:100%;border-collapse:collapse}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+th:first-child,td:first-child{text-align:left}th{cursor:pointer;color:var(--sky);font-size:13px}
+input,textarea,select{background:#fff;color:var(--ink);border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;width:100%;margin:5px 0;font-size:15px}
+input:focus,textarea:focus{outline:2px solid #99e5da;border-color:var(--teal)}
+button.act{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 18px;margin:5px 6px 5px 0;font-size:15px;font-weight:600;cursor:pointer}
+button.act:hover{background:var(--teal-d)}
+button.ghost{background:#fff;color:var(--navy);border:1px solid #cbd5e1}
+button.ghost:hover{background:#f1f5f9}
+.hero button.act{background:#fff;color:var(--navy)}
+.hero button.act:hover{background:#e0f2fe}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{background:#ecfdf5;border:1px solid #a7e8d8;color:var(--teal-d);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.chip:hover{background:#d1fae5}
+.tag{display:inline-block;background:#e0f2fe;color:#075985;border-radius:6px;padding:2px 9px;font-size:12px;margin:2px}
+.tag.warn{background:#fef3c7;color:var(--amber)}
+.warn{color:var(--amber)} .ok{color:var(--green)} .bad{color:var(--red)}
+section{display:none}section.on{display:block}
+.task{border-left:4px solid #cbd5e1}
+.task.pending{border-left-color:#f59e0b}.task.claimed{border-left-color:var(--sky)}.task.completed{border-left-color:var(--teal)}
+.task .head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.task .st{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#f1f5f9;color:var(--muted)}
+.task.completed .st{background:#dcfce7;color:var(--green)}
+.task.pending .st{background:#fef3c7;color:var(--amber)}
+.task.claimed .st{background:#e0f2fe;color:#075985}
+.result{line-height:1.75;font-size:15px;margin-top:8px}
+.result p{margin:6px 0}.result ul{margin:6px 0;padding-left:22px}.result li{margin:3px 0}
+pre{white-space:pre-wrap;line-height:1.6;font-size:13px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+@media(max-width:700px){nav{width:70px;padding:14px 6px}nav button{font-size:12px;padding:10px 4px;text-align:center}nav h1{font-size:13px}nav .ver,nav .foot{display:none}main{padding:16px}}
 </style></head><body>
-<nav><h1>Investment OS</h1><p class="ver">V3.2 · 虚构演示数据</p>
-<button data-s="dash" class="on">Dashboard</button><button data-s="port">Portfolio</button>
-<button data-s="research">AI Research</button><button data-s="opp">Opportunity</button>
-<button data-s="strat">Strategy Lab</button><button data-s="risk">Risk Control</button><button data-s="intel">Market Intel</button><button data-s="journal">Decision Journal</button><button data-s="perf">AI Performance</button></nav>
+<nav><h1>Investment OS</h1><p class="ver">V3.4 · 网关已接入</p>
+<button data-s="dash" class="on">总览</button><button data-s="research">AI 研究</button><button data-s="port">持仓（本机）</button>
+<button data-s="opp">机会</button><button data-s="strat">策略实验室</button><button data-s="risk">风险控制</button><button data-s="intel">市场情报</button><button data-s="journal">决策日志</button><button data-s="perf">AI 表现</button>
+<p class="foot">真实 Agent 经 API Gateway 后台执行研究任务。<br>公开版不含真实持仓与凭证。</p></nav>
 <main>
-<section id="dash" class="on"><h2>Dashboard</h2><div class="grid" id="kpis"></div>
-<div class="card"><h3>净值曲线（虚构样本）</h3><canvas id="chart" width="640" height="200" style="width:100%"></canvas></div>
-<div class="card"><h3>待研究机会 / AI 任务 / 风险事件</h3><p id="dashNotes" class="muted"></p></div></section>
-<section id="port"><h2>Portfolio（本地录入，数据仅存本机）</h2>
-<p class="muted">模拟与真实严格隔离；真实账户接口预留、未授权不接入。CSV：symbol,qty,cost,price,type</p>
-<table id="ptable"><thead><tr><th data-k="symbol">代码</th><th data-k="qty">数量</th><th data-k="cost">成本</th><th data-k="price">现价</th><th>市值</th><th>盈亏</th><th>仓位%</th></tr></thead><tbody></tbody></table>
+<section id="dash" class="on"><h2>总览</h2><p class="sub">这里只放真实状态：网关通不通、最近派了什么活、实验跑到哪。演示数字一律标注。</p>
+<div class="hero"><h3>派活给 Muse</h3>
+<p>在 AI 研究页提交任务，Muse 后台领取执行，结果写回这里。上学、关机都不影响。</p>
+<div class="row"><span class="pill"><span class="dot" id="gwDot"></span><span id="gwHealth2">网关检查中…</span></span>
+<span class="pill" id="gwTaskCount">任务 0</span>
+<button class="act" id="goResearch">去提交任务 →</button></div></div>
+<div class="card"><h3>最近任务</h3><div id="dashTasks"><p class="muted">还没有任务。去 AI 研究页提交第一个吧。</p></div></div>
+<div class="grid" id="kpis"></div>
+<div class="card"><h3>实验概览（公开样本数据）</h3>
+<p class="muted">一万美元模拟实验：2026-12-21 买入 SPY 4 股 @ $730.85；12-24 净值 $10,037.52（+0.38%），最大回撤 -0.12%。90 天自主模拟与真账户镜像在 Muse 内部运行，公开版不展示私人数据。</p>
+<canvas id="chart" width="640" height="180" style="width:100%"></canvas>
+<p class="muted">上图为样本净值走势示意，非实时行情。</p></div></section>
+
+<section id="research"><h2>AI 研究</h2><p class="sub">任务经 API Gateway 直连 Muse 后台执行，只做公开资料研究；不要填真实账户或凭证。</p>
+<p><span class="tag">网关提交/回传 已接入</span><span class="tag">后台自动领取 约15分钟一轮</span><span class="tag warn">实时聊天 未实现</span></p>
+<div class="hero" id="gwCard"><h3>API Gateway 任务通道</h3>
+<p>网关状态：<span id="gwHealth">检查中…</span>。Token 只存这台设备，不上传、不进仓库。</p>
+<input type="password" id="gwToken" placeholder="App Token（只存本机）" autocomplete="off">
+<button class="act" id="gwSaveToken">保存 Token</button><button class="act" id="gwClearToken">清除</button></div>
+<div class="card"><h3>新任务</h3>
+<div class="chips">
+<button class="chip" data-tpl="earnings">📊 财报要点</button>
+<button class="chip" data-tpl="overview">🔎 公司速览</button>
+<button class="chip" data-tpl="risk">⚠️ 风险检查</button>
+<button class="chip" data-tpl="compare">⚖️ 两家对比</button>
+</div>
+<input id="gwTitle" placeholder="任务标题（如 NVDA 财报跟踪）">
+<textarea id="gwPrompt" rows="4" placeholder="任务内容（公开资料研究；把公司代码写清楚）"></textarea>
+<button class="act" id="gwSubmit">提交任务</button><button class="act ghost" id="gwRefresh">立即刷新状态</button>
+<p id="gwMsg" class="muted">提交后自动轮询刷新，不用手动点。</p></div>
+<div id="gwList"></div>
+<div class="card"><h3>研究档案（公开示例）</h3><p>NVDA：FY27Q3 营收 $115.8B、毛利率 74.8%。完整逻辑/证伪/财报变化在 Muse 内部投研中心。</p></div></section>
+
+<section id="port"><h2>持仓（本地录入，数据仅存本机）</h2>
+<p class="sub">模拟与真实严格隔离；真实账户接口预留、未授权不接入。手动录入的数据只存在这台设备。CSV：symbol,qty,cost,price,type</p>
+<div class="card"><table id="ptable"><thead><tr><th data-k="symbol">代码</th><th data-k="qty">数量</th><th data-k="cost">成本</th><th data-k="price">现价</th><th>市值</th><th>盈亏</th><th>仓位%</th></tr></thead><tbody></tbody></table>
+<p id="pSummary" class="muted"></p></div>
 <div class="grid"><input id="pSym" placeholder="代码 如 SPY"><input id="pQty" placeholder="数量" type="number">
 <input id="pCost" placeholder="成本价" type="number"><input id="pPrice" placeholder="现价" type="number">
 <select id="pType"><option>股票</option><option>ETF</option><option>期权</option><option>现金</option></select></div>
 <button class="act" id="pAdd">添加持仓</button>
 <textarea id="pCsv" rows="3" placeholder="粘贴 CSV 后点导入"></textarea>
-<button class="act" id="pImport">CSV 导入</button><p id="pSummary" class="muted"></p></section>
-<div class="card"><h3>Market Data（来源与状态）</h3>
-<p class="muted">SEC EDGAR 官方披露/财务：服务端经 Hammer 获取（浏览器直连无 CORS，已实测）；价格：手动更新收盘价并标注日期，不使用虚构实时行情。Stooq/Nasdaq 公开接口当前不可用（实测拦截/无响应），不绕过。</p>
-<button class="act" id="navSnap">记录今日净值快照</button> <button class="act" id="csvExport">导出持仓 CSV</button>
-<pre id="navHist"></pre></div><section id="research"><h2>AI Research（Muse API Adapter）</h2>
-<p><span class="tag">Quick 可用（异步邮件）</span><span class="tag">Deep 可用（Hammer）</span>
-<span class="tag">网关提交/回传 已接入</span><span class="tag warn">流式 未实现</span>
-<span class="tag warn">远程取消/状态 未实现</span></p>
-<div class="card" id="gwCard"><h3>API Gateway 任务通道（直连 Muse）</h3>
-<p class="muted">网关状态：<span id="gwHealth">检查中…</span></p>
-<input type="password" id="gwToken" placeholder="App Token（只存本机，不上传仓库）" autocomplete="off">
-<button class="act" id="gwSaveToken">保存 Token</button><button class="act" id="gwClearToken">清除 Token</button>
-<input id="gwTitle" placeholder="任务标题（如 NVDA 财报跟踪）">
-<textarea id="gwPrompt" rows="3" placeholder="任务内容（公开资料研究；不要填真实账户/凭证）"></textarea>
-<button class="act" id="gwSubmit">提交任务到网关</button><button class="act" id="gwRefresh">刷新任务状态</button>
-<p id="gwMsg" class="muted"></p><div id="gwList"></div></div>
-<textarea id="rPrompt" rows="3" placeholder="自然语言研究任务（公开资料）"></textarea>
-<button class="act" id="rQuick">Quick 提交</button><button class="act" id="rDeep">Deep 提交</button>
-<p id="rState" class="muted">状态：未提交</p>
-<textarea id="rImport" rows="4" placeholder="粘贴回信 JSON 结果"></textarea>
-<button class="act" id="rImportBtn">导入结果</button><pre id="rOut"></pre>
-<div class="card"><h3>研究档案（公开示例）</h3><p>NVDA：FY27Q3 营收 $115.8B、毛利率 74.8%。完整逻辑/证伪/财报变化在 Muse 内部投研中心。</p></div></section>
-<section id="opp"><h2>Opportunity Center</h2><p class="muted">关注与假设（本机保存）；无虚假行情/信号。</p>
+<button class="act ghost" id="pImport">CSV 导入</button>
+<div class="card"><h3>行情数据（来源与状态）</h3>
+<p class="muted">SEC EDGAR 官方披露：服务端经 Hammer 获取；价格手动更新收盘价并标注日期，不使用虚构实时行情。</p>
+<button class="act ghost" id="navSnap">记录今日净值快照</button> <button class="act ghost" id="csvExport">导出持仓 CSV</button>
+<pre id="navHist"></pre></div></section>
+
+<section id="opp"><h2>机会</h2><p class="sub">关注与假设（本机保存）；无虚假行情/信号。</p>
 <input id="oInput" placeholder="关注标的或研究线索"><button class="act" id="oAdd">添加</button><ul id="oList"></ul></section>
-<section id="strat"><h2>Strategy Lab</h2>
+
+<section id="strat"><h2>策略实验室</h2>
 <div class="card"><p>一万美元模拟实验独立运行，不与本页数据混用。</p>
 <p class="muted">样本：2026-12-21 买入 SPY 4 股 @ $730.85；12-24 净值 $10,037.52（+0.38%），最大回撤 -0.12%。</p></div>
 <textarea id="sNote" rows="3" placeholder="策略记录/复盘（本机保存）"></textarea>
 <button class="act" id="sSave">保存复盘</button><pre id="sOut"></pre></section>
-<section id="risk"><h2>Risk Control</h2>
+
+<section id="risk"><h2>风险控制</h2>
 <div class="card"><p>五级授权：L0 只读 / L1 建议（当前）/ L2 人工审批 / L3 受限自动（未启用）/ L4 禁用。</p>
 <p>真实交易：<b class="warn">禁用</b>。应用层规则是纪律风控，<b>不是券商级强制风控</b>。</p>
-<p class="muted">模拟拦截：非白名单与超限信号曾被 Risk Engine 拦截。紧急停止：未触发。</p></div></section>
-<section id="intel"><h2>Market Intelligence / Opportunity Scanner</h2>
-<p class="muted">数据经 Muse 研究通道获取并标注来源/时间/延迟状态；自动同步未实现，JSON 导入。无可靠行情时显示缺失。</p>
-<div class="card"><h3>样本机会记录（结构化）</h3>
-<p><b>NVDA</b> · 依据：FY27Q3 营收 $115.8B、毛利率 74.8%（官方业绩发布，2026-11）；
-潜在收益来源：AI 资本开支延续；主要风险：估值高、客户集中、长期债务上升；
+<p class="muted">紧急停止：未触发。网关任务只做只读研究，越界要求会被拒绝并写明原因。</p></div></section>
+
+<section id="intel"><h2>市场情报</h2>
+<p class="sub">样本机会记录（结构化，公开资料）。</p>
+<div class="card"><p><b>NVDA</b> · 依据：FY27Q3 营收 $115.8B、毛利率 74.8%（官方业绩发布，2026-11）；
+潜在收益来源：AI 资本开支延续；主要风险：估值高、客户集中；
 反面证据：毛利率指引 71–72% 环比回落；证伪条件：营收增速连续两季低于指引下限或毛利率跌破 70%。
 不因价格下跌自动判定买入。</p></div>
-<div class="card"><h3>Investment Thesis（版本保留）</h3>
-<p>H1 需求延续（支持：指引 $130B）；H2 毛利率守住 70%（跟踪中）；H3 现金转化改善（待证）。
-历次变化只追加、不覆盖原始判断。</p></div></section>
-<section id="journal"><h2>Decision Journal（只追加，禁止事后修改）</h2>
+<div class="card"><h3>投资假设（版本保留）</h3>
+<p>H1 需求延续（支持：指引 $130B）；H2 毛利率守住 70%（跟踪中）；H3 现金转化改善（待证）。历次变化只追加、不覆盖原始判断。</p></div></section>
+
+<section id="journal"><h2>决策日志</h2><p class="sub">只追加，禁止事后修改。</p>
 <div class="card"><p><b>2026-12-21</b> · SPY 参考价 $730.85（Nasdaq 实时 ask）· 判断：波段做多指数 ·
 模拟操作：买入 4 股（约29%仓位）· 风险：单标的集中、回撤纪律 -8% 复核 ·
 预期周期：数周 · 后续：12-24 净值 $10,037.52。</p></div>
 <textarea id="jNote" rows="2" placeholder="追加决策记录（本机，只追加）"></textarea>
 <button class="act" id="jAdd">追加记录</button><pre id="jOut"></pre></section>
-<section id="perf"><h2>AI Performance</h2>
+
+<section id="perf"><h2>AI 表现</h2>
 <div class="card"><p>权重：风险控制 30% · 风险调整收益 25% · 判断准确性 20% · 一致性 15% · 证据质量 10%。
 基准 SPY/QQQ 总回报，观察周期滚动 90 天。</p>
-<p><b>样本不足</b>（当前模拟决策样本 1 笔），不生成综合评分。</p>
-<p class="muted">已有实证：最大回撤 -0.12%、现金纪律、无虚构成交、信号事前记录。</p></div></section></main>
+<p><b>样本不足</b>，不生成综合评分。</p>
+<p class="muted">已有实证：最大回撤 -0.12%、现金纪律、无虚构成交、信号事前记录。</p></div></section>
+</main>
 <script>
 const $=id=>document.getElementById(id);
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
- document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$(b.dataset.s).classList.add('on');});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.s===id));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+$('goResearch').onclick=()=>go('research');
+
+// 持仓（本机）
 let pos=JSON.parse(localStorage.getItem('v3-pos')||'[{"symbol":"SPY","qty":4,"cost":730.85,"price":740.23,"type":"ETF"},{"symbol":"CASH","qty":7076.6,"cost":1,"price":1,"type":"现金"}]');
 function savePos(){localStorage.setItem('v3-pos',JSON.stringify(pos));renderPos();}
-function renderPos(){const tb=document.querySelector('#ptable tbody');tb.innerHTML='';
+function renderPos(){const tb=document.querySelector('#ptable tbody');tb.textContent='';
  const total=pos.reduce((a,p)=>a+p.qty*p.price,0);
- pos.forEach(p=>{const mv=p.qty*p.price,pl=p.qty*(p.price-p.cost);
-  tb.innerHTML+='<tr><td>'+p.symbol+' <span class="muted">'+(p.type||'')+'</span></td><td>'+p.qty+'</td><td>'+p.cost+'</td><td>'+p.price+'</td><td>'+mv.toFixed(2)+'</td><td>'+pl.toFixed(2)+'</td><td>'+(total?(mv/total*100).toFixed(1):0)+'</td></tr>';});
+ pos.forEach(p=>{const mv=p.qty*p.price,pl=p.qty*(p.price-p.cost);const tr=document.createElement('tr');
+  [p.symbol+' '+(p.type||''),p.qty,p.cost,p.price,mv.toFixed(2),pl.toFixed(2),(total?(mv/total*100).toFixed(1):0)]
+  .forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td);});tb.appendChild(tr);});
  const cash=pos.filter(p=>p.type==='现金').reduce((a,p)=>a+p.qty*p.price,0);
- $('pSummary').textContent='总市值 $'+total.toFixed(2)+' · 现金比例 '+(total?(cash/total*100).toFixed(1):0)+'% · 持仓 '+pos.length+' 项';
- $('kpis').innerHTML=[['资产净值','$'+total.toFixed(2)],['现金比例',(total?(cash/total*100).toFixed(1):0)+'%'],
-  ['历史收益','+0.38%（样本）'],['最大回撤','-0.12%（样本）'],['持仓数',pos.length],['AI 任务','邮件通道可用']]
-  .map(x=>'<div class="card"><div class="muted">'+x[0]+'</div><b>'+x[1]+'</b></div>').join('');
- $('dashNotes').textContent='待研究：NVDA 假设证伪跟踪；AI 任务经 Mail Adapter 提交；风险事件：无。';}
+ $('pSummary').textContent='总市值 $'+total.toFixed(2)+' · 现金比例 '+(total?(cash/total*100).toFixed(1):0)+'% · 持仓 '+pos.length+' 项（本机数据）';
+ $('kpis').innerHTML=[['本机录入净值','$'+total.toFixed(2)],['现金比例',(total?(cash/total*100).toFixed(1):0)+'%'],
+  ['模拟实验收益','+0.38%（样本）'],['最大回撤','-0.12%（样本）']]
+  .map(x=>'<div class="card"><div class="muted">'+esc(x[0])+'</div><b class="big">'+esc(x[1])+'</b></div>').join('');}
 document.querySelectorAll('#ptable th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;
  if(k){pos.sort((a,b)=>String(a[k]).localeCompare(String(b[k]),undefined,{numeric:true}));renderPos();}});
 $('pAdd').onclick=()=>{pos.push({symbol:$('pSym').value||'?',qty:+$('pQty').value||0,cost:+$('pCost').value||0,price:+$('pPrice').value||0,type:$('pType').value});savePos();};
 $('pImport').onclick=()=>{$('pCsv').value.trim().split('\n').forEach(l=>{const a=l.split(',');
  if(a[0])pos.push({symbol:a[0].trim(),qty:+a[1]||0,cost:+a[2]||0,price:+a[3]||0,type:(a[4]||'股票').trim()});});savePos();};
-const cv=$('chart'),ctx=cv.getContext('2d');ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.beginPath();
-[10000,10012,9995,10020,10037].forEach((v,i)=>{const x=40+i*140,y=180-(v-9980)*2.2;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
-function submit(mode){const p=$('rPrompt').value.trim();if(!p)return;const key='investment-os-'+Date.now();
- const body=JSON.stringify({app:'investment-os',scope:'investment-os-test',title:mode+'研究',mode:mode,prompt:p,idempotency_key:key});
- localStorage.setItem('claude-task:'+key,JSON.stringify({key:key,mode:mode,prompt:p,state:'awaiting-send'}));
- $('rState').textContent='状态：待邮件客户端确认发送（'+mode+'）';
- location.href='mailto:muse-l1rksean@muse.ai?subject='+encodeURIComponent('[HAMMER] '+mode+'研究')+'&body='+encodeURIComponent(body);}
-$('rQuick').onclick=()=>submit('quick');$('rDeep').onclick=()=>submit('deep');
-$('rImportBtn').onclick=()=>{try{const r=JSON.parse($('rImport').value);
- if(!r.task_id||r.app!=='investment-os'||!r.status)throw new Error('格式/应用校验失败');
- $('rOut').textContent=JSON.stringify(r,null,2);$('rState').textContent='状态：已导入 '+r.status;
- }catch(e){$('rState').textContent='导入失败：'+e.message;}};
+const cv=$('chart'),ctx=cv.getContext('2d');ctx.strokeStyle='#0d9488';ctx.lineWidth=2.5;ctx.beginPath();
+[10000,10012,9995,10020,10037].forEach((v,i)=>{const x=40+i*140,y=165-(v-9980)*2.2;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+
+// 机会/策略/日志（本机）
 let opp=JSON.parse(localStorage.getItem('v3-opp')||'["NVDA 假设证伪跟踪","QQQ 相对强弱观察"]');
-function renderOpp(){$('oList').innerHTML=opp.map(o=>'<li>'+o+'</li>').join('');localStorage.setItem('v3-opp',JSON.stringify(opp));}
+function renderOpp(){const ul=$('oList');ul.textContent='';
+ opp.forEach(o=>{const li=document.createElement('li');li.textContent=o;ul.appendChild(li);});
+ localStorage.setItem('v3-opp',JSON.stringify(opp));}
 $('oAdd').onclick=()=>{if($('oInput').value)opp.push($('oInput').value);renderOpp();};
 $('sSave').onclick=()=>{localStorage.setItem('v3-strat',$('sNote').value);$('sOut').textContent='已保存（本机）';};
 $('sNote').value=localStorage.getItem('v3-strat')||'';
@@ -142,21 +198,54 @@ $('jAdd').onclick=()=>{if($('jNote').value){journal.push(new Date().toISOString(
  localStorage.setItem('v32-journal',JSON.stringify(journal));renderJ();}};
 renderJ();renderPos();renderOpp();
 
-// --- API Gateway 接入（2027-01-02）Token 只存本机 localStorage，代码内无真实 Token ---
+// --- API Gateway（Token 只存本机 localStorage，代码内无真实 Token）---
 const GW='https://muse-api-gateway.muse-sean-gateway.workers.dev';
 let gwTasks=JSON.parse(localStorage.getItem('gw-tasks')||'[]');
 $('gwToken').value=localStorage.getItem('gw-token')||'';
+const ST={pending:'排队中',claimed:'执行中',completed:'已完成',failed:'失败'};
 function gwMsg(t){$('gwMsg').textContent=t;}
 function gwSave(){localStorage.setItem('gw-tasks',JSON.stringify(gwTasks));}
+// 结果安全渲染：逐行 textContent，编号/项目符号转列表，绝不注入 HTML
+function renderResult(text){const box=document.createElement('div');box.className='result';
+ let ul=null;
+ String(text||'').split('\n').forEach(line=>{const s=line.trim();
+  if(!s){ul=null;return;}
+  const m=s.match(/^(?:\d+[.、)]|[-•·])\s*(.*)$/);
+  if(m){if(!ul){ul=document.createElement('ul');box.appendChild(ul);}
+   const li=document.createElement('li');li.textContent=m[1];ul.appendChild(li);}
+  else{ul=null;const p=document.createElement('p');p.textContent=s;box.appendChild(p);}});
+ return box;}
+function taskCard(t){const d=document.createElement('div');d.className='card task '+t.status;
+ const head=document.createElement('div');head.className='head';
+ const title=document.createElement('b');title.textContent=t.title;
+ const st=document.createElement('span');st.className='st';st.textContent=ST[t.status]||t.status;
+ const id=document.createElement('span');id.className='muted';id.textContent=t.id.slice(0,8);
+ head.append(title,st,id);d.appendChild(head);
+ d.appendChild(t.result?renderResult(t.result):(()=>{const p=document.createElement('p');
+  p.className='muted';p.textContent='Muse 后台领取执行中，结果写回后自动显示。';return p;})());
+ return d;}
 function gwRender(){const box=$('gwList');box.textContent='';
- gwTasks.slice().reverse().forEach(t=>{const d=document.createElement('div');d.className='card';
-  const head=document.createElement('p');head.textContent=t.title+' · 状态：'+t.status+' · '+t.id.slice(0,8);
-  const pre=document.createElement('pre');pre.textContent=t.result||'（结果待写回，点刷新状态）';
-  d.appendChild(head);d.appendChild(pre);box.appendChild(d);});}
+ gwTasks.slice().reverse().forEach(t=>box.appendChild(taskCard(t)));
+ const dash=$('dashTasks');dash.textContent='';
+ if(!gwTasks.length){dash.innerHTML='<p class="muted">还没有任务。去 AI 研究页提交第一个吧。</p>';}
+ else gwTasks.slice().reverse().slice(0,3).forEach(t=>dash.appendChild(taskCard(t)));
+ const done=gwTasks.filter(t=>t.status==='completed').length;
+ $('gwTaskCount').textContent='任务 '+gwTasks.length+' · 已完成 '+done;}
 async function gwHealth(){try{const r=await fetch(GW+'/health');const b=await r.json();
- $('gwHealth').textContent=b.ok?'在线':'异常';}catch(e){$('gwHealth').textContent='连不上（网络或网关故障）';}}
+ const on=!!b.ok;$('gwHealth').textContent=on?'在线':'异常';
+ $('gwHealth2').textContent=on?'网关在线':'网关异常';
+ $('gwDot').className='dot '+(on?'ok':'bad');}
+ catch(e){$('gwHealth').textContent='连不上（网络或网关故障）';
+  $('gwHealth2').textContent='网关连不上';$('gwDot').className='dot bad';}}
 $('gwSaveToken').onclick=()=>{localStorage.setItem('gw-token',$('gwToken').value.trim());gwMsg('Token 已存本机。');};
 $('gwClearToken').onclick=()=>{localStorage.removeItem('gw-token');$('gwToken').value='';gwMsg('Token 已清除。');};
+const TPL={
+ earnings:['财报要点','研究一下 NVDA 最近一份财报的要点：营收/利润/毛利率、指引、风险面，标注来源。把 NVDA 换成你要查的公司。'],
+ overview:['公司速览','速览一下 NVDA：做什么生意、靠什么赚钱、主要竞争对手、最近大事。把 NVDA 换成你要查的公司。'],
+ risk:['风险检查','检查 NVDA 当前主要风险：估值、客户集中、政策、财务健康，给出证伪信号。把 NVDA 换成你要查的公司。'],
+ compare:['两家对比','对比 NVDA 和 AMD：业务、增速、毛利率、估值、各自优势与风险。把两家公司换成你要对比的。']};
+document.querySelectorAll('[data-tpl]').forEach(c=>c.onclick=()=>{
+ const t=TPL[c.dataset.tpl];$('gwTitle').value=t[0];$('gwPrompt').value=t[1];$('gwPrompt').focus();});
 $('gwSubmit').onclick=async()=>{const tok=($('gwToken').value||'').trim();
  if(!tok){gwMsg('先填 App Token 并保存。');return;}
  const title=$('gwTitle').value.trim(),prompt=$('gwPrompt').value.trim();
@@ -170,17 +259,25 @@ $('gwSubmit').onclick=async()=>{const tok=($('gwToken').value||'').trim();
   if(r.status===401){gwMsg('401：Token 不对，检查后重新保存。');return;}
   if(!r.ok){gwMsg('提交失败 HTTP '+r.status+'：'+(b.error||''));return;}
   gwTasks.push({id:b.id,title:title,status:b.status||'pending',result:null});
-  gwSave();gwRender();gwMsg('已提交，任务 '+b.id.slice(0,8)+' 排队中，Muse 后台领取执行后点刷新看结果。');
+  gwSave();gwRender();gwMsg('已提交，任务 '+b.id.slice(0,8)+' 排队中，页面会自动刷新结果。');
  }catch(e){gwMsg('网络错误，提交未确认，可重试。');}};
-$('gwRefresh').onclick=async()=>{const tok=($('gwToken').value||'').trim();
- if(!tok){gwMsg('先填 App Token。');return;}
+async function gwRefresh(manual){const tok=($('gwToken').value||'').trim();
+ if(!tok){if(manual)gwMsg('先填 App Token。');return;}
  let changed=0;
  for(const t of gwTasks){if(t.status==='completed')continue;
   try{const r=await fetch(GW+'/v1/tasks/'+t.id+'/result',{headers:{'authorization':'Bearer '+tok}});
-   if(r.status===401){gwMsg('401：Token 不对。');return;}
-   if(r.ok){const b=await r.json();t.status=b.status;t.result=b.result;changed++;}}catch(e){}}
- gwSave();gwRender();gwMsg(changed?'状态已刷新。':'没有可刷新的任务或网络异常。');};
-gwRender();gwHealth();
+   if(r.status===401){if(manual)gwMsg('401：Token 不对。');return;}
+   if(r.ok){const b=await r.json();
+    if(b.status!==t.status||b.result!==t.result){t.status=b.status;t.result=b.result;changed++;}}}catch(e){}}
+ if(changed){gwSave();gwRender();}
+ if(manual)gwMsg(changed?'状态已刷新。':'暂无变化，Muse 后台约15分钟领取一轮。');}
+$('gwRefresh').onclick=()=>gwRefresh(true);
+// 自动轮询：页面可见且有未完成任务时每 30 秒刷新
+setInterval(()=>{if(document.visibilityState==='visible'&&
+ gwTasks.some(t=>t.status!=='completed'))gwRefresh(false);},30000);
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='visible'){gwHealth();gwRefresh(false);}});
+gwRender();gwHealth();gwRefresh(false);
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
