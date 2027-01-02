@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Investment OS V3.4</title><link rel="manifest" href="manifest.webmanifest">
+<title>Investment OS V3.5</title><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}
@@ -56,9 +56,36 @@ section{display:none}section.on{display:block}
 .result{line-height:1.75;font-size:15px;margin-top:8px}
 .result p{margin:6px 0}.result ul{margin:6px 0;padding-left:22px}.result li{margin:3px 0}
 pre{white-space:pre-wrap;line-height:1.6;font-size:13px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px}
+
+:root{--spring:cubic-bezier(.34,1.4,.64,1);--ease:cubic-bezier(.22,.61,.36,1)}
+nav button{transition:background .25s var(--ease),transform .18s var(--spring),color .25s}
+nav button:active{transform:scale(.97)}
+.card{transition:box-shadow .3s var(--ease),transform .3s var(--spring)}
+@media(hover:hover) and (pointer:fine){.card:hover{box-shadow:0 6px 18px rgba(19,35,63,.09);transform:translateY(-1px)}}
+section.on{animation:pageIn .38s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.task{animation:taskIn .45s var(--spring);transition:border-left-color .4s var(--ease)}
+@keyframes taskIn{from{opacity:0;transform:translateY(8px) scale(.995)}to{opacity:1;transform:none}}
+.task .st{transition:background .4s var(--ease),color .4s}
+.dot{transition:background .4s}
+.dot.ok{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}50%{box-shadow:0 0 0 6px rgba(52,211,153,0)}}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(125,211,252,.35),transparent 65%);pointer-events:none}
+.hero>*{position:relative}
+.pill{background:rgba(255,255,255,.16);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4)}
+button.act,.chip{transition:background .25s var(--ease),transform .16s var(--spring),box-shadow .25s}
+button.act:active,.chip:active{transform:scale(.96)}
+button.act:disabled{opacity:.75;cursor:wait;transform:none}
+button.act.loading::after{content:"";display:inline-block;width:13px;height:13px;margin-left:8px;vertical-align:-2px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.hero button.act.loading::after{border-color:rgba(15,42,82,.3);border-top-color:var(--navy)}
+@keyframes spin{to{transform:rotate(360deg)}}
+button.act.done{background:var(--green)!important;color:#fff!important}
+.num{display:inline-block;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:700px){nav{width:70px;padding:14px 6px}nav button{font-size:12px;padding:10px 4px;text-align:center}nav h1{font-size:13px}nav .ver,nav .foot{display:none}main{padding:16px}}
 </style></head><body>
-<nav><h1>Investment OS</h1><p class="ver">V3.4 · 网关已接入</p>
+<nav><h1>Investment OS</h1><p class="ver">V3.5 · 网关已接入</p>
 <button data-s="dash" class="on">总览</button><button data-s="research">AI 研究</button><button data-s="port">持仓（本机）</button>
 <button data-s="opp">机会</button><button data-s="strat">策略实验室</button><button data-s="risk">风险控制</button><button data-s="intel">市场情报</button><button data-s="journal">决策日志</button><button data-s="perf">AI 表现</button>
 <p class="foot">真实 Agent 经 API Gateway 后台执行研究任务。<br>公开版不含真实持仓与凭证。</p></nav>
@@ -67,7 +94,7 @@ pre{white-space:pre-wrap;line-height:1.6;font-size:13px;background:#f8fafc;borde
 <div class="hero"><h3>派活给 Muse</h3>
 <p>在 AI 研究页提交任务，Muse 后台领取执行，结果写回这里。上学、关机都不影响。</p>
 <div class="row"><span class="pill"><span class="dot" id="gwDot"></span><span id="gwHealth2">网关检查中…</span></span>
-<span class="pill" id="gwTaskCount">任务 0</span>
+<span class="pill">任务 <span class="num" id="gwTaskTotal">0</span> · 已完成 <span class="num" id="gwTaskDone">0</span></span>
 <button class="act" id="goResearch">去提交任务 →</button></div></div>
 <div class="card"><h3>最近任务</h3><div id="dashTasks"><p class="muted">还没有任务。去 AI 研究页提交第一个吧。</p></div></div>
 <div class="grid" id="kpis"></div>
@@ -155,6 +182,24 @@ function go(id){document.querySelectorAll('nav button').forEach(x=>x.classList.t
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
 $('goResearch').onclick=()=>go('research');
 
+
+// 动效工具：数字滚动（尊重 prefers-reduced-motion）
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const numState={};
+function rollNum(el,key,to,fmt){const from=numState[key]??to;numState[key]=to;
+ if(REDUCED||from===to){el.textContent=fmt(to);return;}
+ const t0=performance.now(),dur=550;
+ (function step(now){const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);
+  el.textContent=fmt(Math.round(from+(to-from)*e));
+  if(k<1)requestAnimationFrame(step);})(t0);}
+function btnBusy(btn,label){btn.disabled=true;btn.classList.add('loading');
+ btn.dataset.orig=btn.textContent;if(label)btn.textContent=label;}
+function btnDone(btn,label){btn.classList.remove('loading');btn.classList.add('done');
+ btn.textContent=label;setTimeout(()=>{btn.disabled=false;btn.classList.remove('done');
+ btn.textContent=btn.dataset.orig||btn.textContent;},1400);}
+function btnReset(btn){btn.disabled=false;btn.classList.remove('loading','done');
+ if(btn.dataset.orig)btn.textContent=btn.dataset.orig;}
+
 // 持仓（本机）
 let pos=JSON.parse(localStorage.getItem('v3-pos')||'[{"symbol":"SPY","qty":4,"cost":730.85,"price":740.23,"type":"ETF"},{"symbol":"CASH","qty":7076.6,"cost":1,"price":1,"type":"现金"}]');
 function savePos(){localStorage.setItem('v3-pos',JSON.stringify(pos));renderPos();}
@@ -167,7 +212,8 @@ function renderPos(){const tb=document.querySelector('#ptable tbody');tb.textCon
  $('pSummary').textContent='总市值 $'+total.toFixed(2)+' · 现金比例 '+(total?(cash/total*100).toFixed(1):0)+'% · 持仓 '+pos.length+' 项（本机数据）';
  $('kpis').innerHTML=[['本机录入净值','$'+total.toFixed(2)],['现金比例',(total?(cash/total*100).toFixed(1):0)+'%'],
   ['模拟实验收益','+0.38%（样本）'],['最大回撤','-0.12%（样本）']]
-  .map(x=>'<div class="card"><div class="muted">'+esc(x[0])+'</div><b class="big">'+esc(x[1])+'</b></div>').join('');}
+  .map(x=>'<div class="card"><div class="muted">'+esc(x[0])+'</div><b class="big num">'+esc(x[1])+'</b></div>').join('');
+ document.querySelectorAll('#kpis .big').forEach((el,i)=>{const m=el.textContent.match(/-?[\d,]+(?:\.\d+)?/);if(!m)return;const target=parseFloat(m[0].replace(/,/g,''));const pre=el.textContent.slice(0,m.index),suf=el.textContent.slice(m.index+m[0].length);const dec=(m[0].split('.')[1]||'').length;const from=numState['kpi'+i]??target;numState['kpi'+i]=target;if(REDUCED||from===target)return;const t0=performance.now();(function step(now){const k=Math.min(1,(now-t0)/600),e=1-Math.pow(1-k,3);el.textContent=pre+(from+(target-from)*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step);})(t0);});}
 document.querySelectorAll('#ptable th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;
  if(k){pos.sort((a,b)=>String(a[k]).localeCompare(String(b[k]),undefined,{numeric:true}));renderPos();}});
 $('pAdd').onclick=()=>{pos.push({symbol:$('pSym').value||'?',qty:+$('pQty').value||0,cost:+$('pCost').value||0,price:+$('pPrice').value||0,type:$('pType').value});savePos();};
@@ -230,14 +276,14 @@ function gwRender(){const box=$('gwList');box.textContent='';
  if(!gwTasks.length){dash.innerHTML='<p class="muted">还没有任务。去 AI 研究页提交第一个吧。</p>';}
  else gwTasks.slice().reverse().slice(0,3).forEach(t=>dash.appendChild(taskCard(t)));
  const done=gwTasks.filter(t=>t.status==='completed').length;
- $('gwTaskCount').textContent='任务 '+gwTasks.length+' · 已完成 '+done;}
+ rollNum($('gwTaskTotal'),'gt',gwTasks.length,v=>v);rollNum($('gwTaskDone'),'gd',done,v=>v);}
 async function gwHealth(){try{const r=await fetch(GW+'/health');const b=await r.json();
  const on=!!b.ok;$('gwHealth').textContent=on?'在线':'异常';
  $('gwHealth2').textContent=on?'网关在线':'网关异常';
  $('gwDot').className='dot '+(on?'ok':'bad');}
  catch(e){$('gwHealth').textContent='连不上（网络或网关故障）';
   $('gwHealth2').textContent='网关连不上';$('gwDot').className='dot bad';}}
-$('gwSaveToken').onclick=()=>{localStorage.setItem('gw-token',$('gwToken').value.trim());gwMsg('Token 已存本机。');};
+$('gwSaveToken').onclick=()=>{localStorage.setItem('gw-token',$('gwToken').value.trim());btnBusy($('gwSaveToken'));btnDone($('gwSaveToken'),'已保存 ✓');gwMsg('Token 已存本机。');};
 $('gwClearToken').onclick=()=>{localStorage.removeItem('gw-token');$('gwToken').value='';gwMsg('Token 已清除。');};
 const TPL={
  earnings:['财报要点','研究一下 NVDA 最近一份财报的要点：营收/利润/毛利率、指引、风险面，标注来源。把 NVDA 换成你要查的公司。'],
@@ -250,17 +296,17 @@ $('gwSubmit').onclick=async()=>{const tok=($('gwToken').value||'').trim();
  if(!tok){gwMsg('先填 App Token 并保存。');return;}
  const title=$('gwTitle').value.trim(),prompt=$('gwPrompt').value.trim();
  if(!title||!prompt){gwMsg('标题和内容都要填。');return;}
- gwMsg('提交中…');
+ btnBusy($('gwSubmit'),'提交中');gwMsg('提交中…');
  try{const r=await fetch(GW+'/v1/tasks',{method:'POST',
    headers:{'content-type':'application/json','authorization':'Bearer '+tok},
    body:JSON.stringify({title:title,prompt:prompt,scope:'investment-os',
      idempotency_key:'pwa-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)})});
   const b=await r.json().catch(()=>({}));
-  if(r.status===401){gwMsg('401：Token 不对，检查后重新保存。');return;}
-  if(!r.ok){gwMsg('提交失败 HTTP '+r.status+'：'+(b.error||''));return;}
+  if(r.status===401){btnReset($('gwSubmit'));gwMsg('401：Token 不对，检查后重新保存。');return;}
+  if(!r.ok){btnReset($('gwSubmit'));gwMsg('提交失败 HTTP '+r.status+'：'+(b.error||''));return;}
   gwTasks.push({id:b.id,title:title,status:b.status||'pending',result:null});
-  gwSave();gwRender();gwMsg('已提交，任务 '+b.id.slice(0,8)+' 排队中，页面会自动刷新结果。');
- }catch(e){gwMsg('网络错误，提交未确认，可重试。');}};
+  gwSave();gwRender();btnDone($('gwSubmit'),'已提交 ✓');gwMsg('已提交，任务 '+b.id.slice(0,8)+' 排队中，页面会自动刷新结果。');
+ }catch(e){btnReset($('gwSubmit'));gwMsg('网络错误，提交未确认，可重试。');}};
 async function gwRefresh(manual){const tok=($('gwToken').value||'').trim();
  if(!tok){if(manual)gwMsg('先填 App Token。');return;}
  let changed=0;
@@ -271,7 +317,7 @@ async function gwRefresh(manual){const tok=($('gwToken').value||'').trim();
     if(b.status!==t.status||b.result!==t.result){t.status=b.status;t.result=b.result;changed++;}}}catch(e){}}
  if(changed){gwSave();gwRender();}
  if(manual)gwMsg(changed?'状态已刷新。':'暂无变化，Muse 后台约15分钟领取一轮。');}
-$('gwRefresh').onclick=()=>gwRefresh(true);
+$('gwRefresh').onclick=async()=>{btnBusy($('gwRefresh'),'刷新中');await gwRefresh(true);btnDone($('gwRefresh'),'已刷新 ✓');};
 // 自动轮询：页面可见且有未完成任务时每 30 秒刷新
 setInterval(()=>{if(document.visibilityState==='visible'&&
  gwTasks.some(t=>t.status!=='completed'))gwRefresh(false);},30000);
