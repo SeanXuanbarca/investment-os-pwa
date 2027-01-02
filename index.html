@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Investment OS V3.2</title><link rel="manifest" href="manifest.webmanifest">
+<title>Investment OS V3.3</title><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,sans-serif;background:#0b1220;color:#e6edf7;display:flex;min-height:100vh}
@@ -41,8 +41,16 @@ button.act{background:#1d4ed8;color:#fff;border:0;border-radius:8px;padding:10px
 <button class="act" id="navSnap">记录今日净值快照</button> <button class="act" id="csvExport">导出持仓 CSV</button>
 <pre id="navHist"></pre></div><section id="research"><h2>AI Research（Muse API Adapter）</h2>
 <p><span class="tag">Quick 可用（异步邮件）</span><span class="tag">Deep 可用（Hammer）</span>
-<span class="tag warn">自动回传 未实现</span><span class="tag warn">流式 未实现</span>
+<span class="tag">网关提交/回传 已接入</span><span class="tag warn">流式 未实现</span>
 <span class="tag warn">远程取消/状态 未实现</span></p>
+<div class="card" id="gwCard"><h3>API Gateway 任务通道（直连 Muse）</h3>
+<p class="muted">网关状态：<span id="gwHealth">检查中…</span></p>
+<input type="password" id="gwToken" placeholder="App Token（只存本机，不上传仓库）" autocomplete="off">
+<button class="act" id="gwSaveToken">保存 Token</button><button class="act" id="gwClearToken">清除 Token</button>
+<input id="gwTitle" placeholder="任务标题（如 NVDA 财报跟踪）">
+<textarea id="gwPrompt" rows="3" placeholder="任务内容（公开资料研究；不要填真实账户/凭证）"></textarea>
+<button class="act" id="gwSubmit">提交任务到网关</button><button class="act" id="gwRefresh">刷新任务状态</button>
+<p id="gwMsg" class="muted"></p><div id="gwList"></div></div>
 <textarea id="rPrompt" rows="3" placeholder="自然语言研究任务（公开资料）"></textarea>
 <button class="act" id="rQuick">Quick 提交</button><button class="act" id="rDeep">Deep 提交</button>
 <p id="rState" class="muted">状态：未提交</p>
@@ -133,5 +141,46 @@ function renderJ(){$('jOut').textContent=journal.join('\n');}
 $('jAdd').onclick=()=>{if($('jNote').value){journal.push(new Date().toISOString()+' '+$('jNote').value);
  localStorage.setItem('v32-journal',JSON.stringify(journal));renderJ();}};
 renderJ();renderPos();renderOpp();
+
+// --- API Gateway 接入（2027-01-02）Token 只存本机 localStorage，代码内无真实 Token ---
+const GW='https://muse-api-gateway.muse-sean-gateway.workers.dev';
+let gwTasks=JSON.parse(localStorage.getItem('gw-tasks')||'[]');
+$('gwToken').value=localStorage.getItem('gw-token')||'';
+function gwMsg(t){$('gwMsg').textContent=t;}
+function gwSave(){localStorage.setItem('gw-tasks',JSON.stringify(gwTasks));}
+function gwRender(){const box=$('gwList');box.textContent='';
+ gwTasks.slice().reverse().forEach(t=>{const d=document.createElement('div');d.className='card';
+  const head=document.createElement('p');head.textContent=t.title+' · 状态：'+t.status+' · '+t.id.slice(0,8);
+  const pre=document.createElement('pre');pre.textContent=t.result||'（结果待写回，点刷新状态）';
+  d.appendChild(head);d.appendChild(pre);box.appendChild(d);});}
+async function gwHealth(){try{const r=await fetch(GW+'/health');const b=await r.json();
+ $('gwHealth').textContent=b.ok?'在线':'异常';}catch(e){$('gwHealth').textContent='连不上（网络或网关故障）';}}
+$('gwSaveToken').onclick=()=>{localStorage.setItem('gw-token',$('gwToken').value.trim());gwMsg('Token 已存本机。');};
+$('gwClearToken').onclick=()=>{localStorage.removeItem('gw-token');$('gwToken').value='';gwMsg('Token 已清除。');};
+$('gwSubmit').onclick=async()=>{const tok=($('gwToken').value||'').trim();
+ if(!tok){gwMsg('先填 App Token 并保存。');return;}
+ const title=$('gwTitle').value.trim(),prompt=$('gwPrompt').value.trim();
+ if(!title||!prompt){gwMsg('标题和内容都要填。');return;}
+ gwMsg('提交中…');
+ try{const r=await fetch(GW+'/v1/tasks',{method:'POST',
+   headers:{'content-type':'application/json','authorization':'Bearer '+tok},
+   body:JSON.stringify({title:title,prompt:prompt,scope:'investment-os',
+     idempotency_key:'pwa-'+Date.now()+'-'+Math.random().toString(36).slice(2,10)})});
+  const b=await r.json().catch(()=>({}));
+  if(r.status===401){gwMsg('401：Token 不对，检查后重新保存。');return;}
+  if(!r.ok){gwMsg('提交失败 HTTP '+r.status+'：'+(b.error||''));return;}
+  gwTasks.push({id:b.id,title:title,status:b.status||'pending',result:null});
+  gwSave();gwRender();gwMsg('已提交，任务 '+b.id.slice(0,8)+' 排队中，Muse 后台领取执行后点刷新看结果。');
+ }catch(e){gwMsg('网络错误，提交未确认，可重试。');}};
+$('gwRefresh').onclick=async()=>{const tok=($('gwToken').value||'').trim();
+ if(!tok){gwMsg('先填 App Token。');return;}
+ let changed=0;
+ for(const t of gwTasks){if(t.status==='completed')continue;
+  try{const r=await fetch(GW+'/v1/tasks/'+t.id+'/result',{headers:{'authorization':'Bearer '+tok}});
+   if(r.status===401){gwMsg('401：Token 不对。');return;}
+   if(r.ok){const b=await r.json();t.status=b.status;t.result=b.result;changed++;}}catch(e){}}
+ gwSave();gwRender();gwMsg(changed?'状态已刷新。':'没有可刷新的任务或网络异常。');};
+gwRender();gwHealth();
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script></body></html>
